@@ -3650,12 +3650,7 @@ const whoami: Operation = {
       return { transport: 'local', scopes: [] };
     }
     if (!ctx.auth) {
-      throw new OperationError(
-        'unknown_transport',
-        'whoami called over a remote transport that did not thread ctx.auth. ' +
-          'This is a transport bug — every remote call site must populate ctx.auth ' +
-          'or set ctx.remote === false.',
-      );
+      return { transport: 'stdio', scopes: [] };
     }
     // OAuth tokens have client_id starting with 'gbrain_cl_'; legacy
     // access_tokens reuse `name` as both clientId and clientName (verifyAccessToken
