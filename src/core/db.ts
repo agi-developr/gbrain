@@ -328,6 +328,8 @@ const RETRYABLE_DB_CONNECT_PATTERNS = [
   /the database system is starting up/i,
   /Connection terminated unexpectedly/i,
   /ECONNRESET/i,
+  /Could not acquire PGLite lock/i,
+  /Timed out waiting for PGLite lock/i,
 ];
 
 export function isRetryableDbConnectError(err: unknown): boolean {
