@@ -244,7 +244,9 @@ export class PGLiteEngine implements BrainEngine {
     const dataDir = config.database_path || undefined; // undefined = in-memory
 
     // Acquire file lock to prevent concurrent PGLite access (crashes with Aborted())
-    this._lock = await acquireLock(dataDir);
+    const lockTimeoutEnv = parseInt(process.env.GBRAIN_PGLITE_LOCK_TIMEOUT_MS ?? '', 10);
+    const lockTimeoutMs = Number.isFinite(lockTimeoutEnv) && lockTimeoutEnv > 0 ? lockTimeoutEnv : undefined;
+    this._lock = await acquireLock(dataDir, lockTimeoutMs ? { timeoutMs: lockTimeoutMs } : undefined);
 
     if (!this._lock.acquired) {
       throw new Error('Could not acquire PGLite lock. Another gbrain process is using the database.');
